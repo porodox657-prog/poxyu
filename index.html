@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Миры ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #2b0a1a, #4a1528, #1a0b12);
+            color: #fff;
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 105, 180, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 0 40px rgba(255, 20, 147, 0.2);
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #ffd1dc;
+        }
+
+        .btn-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            background: transparent;
+            border: 2px solid #ff69b4;
+            color: #ff69b4;
+            padding: 12px 10px;
+            font-size: 1em;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: #ff69b4;
+            color: #2b0a1a;
+            box-shadow: 0 0 20px #ff69b4;
+            transform: translateY(-3px);
+        }
+
+        /* Блок для вывода цитаты */
+        #quote-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 105, 180, 0.1);
+            border-left: 4px solid #ff69b4;
+            border-radius: 10px;
+            font-style: italic;
+            font-size: 1.2em;
+            color: #fff;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Падающие сердечки */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            color: #ff69b4;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Мира ❤️</h1>
+        <p>Мира ты самая красивая девушка и я очень рад что мы встречаемся. Каждый день с тобой - это подарок судьбы. Я хочу, чтобы ты знала: ты мое вдохновение, моя радость и моя любовь.</p>
+        <p>Ты всегда поднимала и поднимаешь мне настроение когда я с тобой сижу в телеграме, и вообще я рад что мы вместе</p>
+        
+        <div class="btn-container">
+            <button onclick="showQuote(1)">Нажми на меня ❤️</button>
+            <button onclick="showQuote(2)">Секрет 🤫</button>
+            <button onclick="showQuote(3)">Для тебя 💌</button>
+            <button onclick="showQuote(4)">Ты моя 🌟</button>
+        </div>
+
+        <div id="quote-box"></div>
+    </div>
+
+    <script>
+        // Падающие сердечки
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        // Цитаты
+        const quotes = {
+            1: "«Любовь — это не то, что ты находишь. Любовь — это то, что находит тебя».",
+            2: "«Ты — мой самый любимый человек на свете. Я всегда буду рядом. 💖»",
+            3: "«Каждый день с тобой — это подарок судьбы. Я хочу, чтобы ты знала: ты мое вдохновение и моя радость».",
+            4: "«Ты — мой самый красивый сон и самая лучшая реальность»."
+        };
+
+        function showQuote(id) {
+            const box = document.getElementById('quote-box');
+            box.style.display = 'block';
+            box.innerHTML = quotes[id];
+            
+            // Взрыв сердечек при клике
+            for(let i = 0; i < 15; i++) {
+                setTimeout(createHeart, i * 40);
+            }
+        }
+    </script>
+</body>
+</html>
